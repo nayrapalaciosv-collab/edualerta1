@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>EduAlerta - Configuración</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    .config-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    
+    .config-section {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    
+    .config-section h2 {
+      color: #151669;
+      margin-bottom: 20px;
+      font-size: 24px;
+      border-bottom: 2px solid #151669;
+      padding-bottom: 10px;
+    }
+    
+    .config-item {
+      margin: 20px 0;
+    }
+    
+    .config-item label {
+      display: block;
+      color: #333;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    
+    .config-item input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    
+    .config-item input:focus {
+      border-color: #151669;
+      outline: none;
+    }
+    
+    .btn-save {
+      background: #151669;
+      color: white;
+      padding: 14px 28px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    
+    .btn-save:hover {
+      background: #0f0f55;
+    }
+    
+    @media (max-width: 768px) {
+      .config-container {
+        padding: 15px;
+        margin: 20px auto;
+      }
+      
+      .config-section {
+        padding: 20px;
+      }
+      
+      .config-section h2 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script>
+    if (!localStorage.getItem('edualerta_user_data')) {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <button class="menu-btn" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <div class="sidebar" id="sidebar">
+    <a href="home.html" onclick="closeSidebar()"><i class="fas fa-home"></i> Volver al inicio</a>
+    <a href="agregaraviso.html" id="addNoticeItem"><i class="fas fa-plus"></i> Agregar aviso</a>
+    <a href="profile.html"><i class="fas fa-user-circle"></i> Mi perfil</a>
+    <a href="configuracion.html"><i class="fas fa-cog"></i> Configuración</a>
+    <a href="aulas.html"><i class="fas fa-chalkboard-teacher"></i> Aulas</a>
+    <a href="master.html"><i class="fas fa-file-alt"></i> Master2000</a>
+    <a href="institucion.html"><i class="fas fa-school"></i> Institución</a>
+    <a href="destacados.html"><i class="fas fa-star"></i> Destacados</a>
+  </div>
+
+  <div class="header">
+    <img src="../assets/bocina.png" alt="EduAlerta" onerror="this.style.display='none'">
+    <h1 class="title" onclick="window.location.href='home.html'">EduAlerta</h1>
+    <button class="logout-btn" onclick="cerrarSesion()">Cerrar sesión</button>
+    <i class="fas fa-user icono-personas" onclick="window.location.href='profile.html'"></i>
+  </div>
+
+  <div class="config-container">
+    <div class="config-section">
+      <h2><i class="fas fa-key"></i> Cambiar Contraseña</h2>
+      <div class="config-item">
+        <label>Contraseña Actual:</label>
+        <input type="password" id="current-password" placeholder="Ingresa tu contraseña actual">
+      </div>
+      <div class="config-item">
+        <label>Nueva Contraseña:</label>
+        <input type="password" id="new-password" placeholder="Ingresa tu nueva contraseña">
+      </div>
+      <div class="config-item">
+        <label>Confirmar Nueva Contraseña:</label>
+        <input type="password" id="confirm-password" placeholder="Confirma tu nueva contraseña">
+      </div>
+      <button class="btn-save" onclick="changePassword()">Cambiar Contraseña</button>
+    </div>
+
+    <div class="config-section">
+      <h2><i class="fas fa-bell"></i> Notificaciones</h2>
+      <div class="config-item">
+        <label>
+          <input type="checkbox" id="email-notifications" checked>
+          Recibir notificaciones por email
+        </label>
+      </div>
+      <div class="config-item">
+        <label>
+          <input type="checkbox" id="push-notifications" checked>
+          Activar notificaciones push
+        </label>
+      </div>
+      <button class="btn-save" onclick="saveNotificationSettings()">Guardar Preferencias</button>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script src="../js/configuracion.js"></script>
+  <script src="../js/master.js"></script>
+</body>
+</html>
